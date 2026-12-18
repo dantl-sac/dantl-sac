@@ -34,7 +34,7 @@ LANG_COLORS = {
     "Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6",
     "HTML": "#e34c26", "CSS": "#663399", "C++": "#f34b7d", "C": "#555555",
     "Java": "#b07219", "Kotlin": "#A97BFF", "Lua": "#000080", "Luau": "#00A2FF",
-    "Shell": "#89e051", "GDScript": "#355570", "C#": "#178600",
+    "Shell": "#89e051", "GDScript": "#478cbf", "C#": "#178600",
 }
 MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
 
@@ -390,7 +390,7 @@ def wrap(text, n):
 
 def repo_card(r):
     W, H = 440, 132
-    desc = CFG.get("descriptions", {}).get(r["name"]) or r["description"] or "Proyecto en desarrollo"
+    desc = r.get("override") or CFG.get("descriptions", {}).get(r["name"]) or r["description"] or "Proyecto en desarrollo"
     lang = r["language"]
     col = LANG_COLORS.get(lang, "#8b949e")
     s = [svg_open(W, H, r["name"])]
@@ -399,15 +399,20 @@ def repo_card(r):
     s.append(f'<rect x="0" y="0" width="{W}" height="3" fill="{col}" opacity="0.9" clip-path="url(#c)"/>')
     s.append(f'<rect x="20" y="22" width="30" height="30" rx="8" fill="{col}" fill-opacity="0.15" stroke="{col}" stroke-opacity="0.5"/>')
     s.append(f'<text x="35" y="42" text-anchor="middle" font-family="{MONO}" font-size="13" font-weight="700" fill="{col}">{x((lang or "·")[:2])}</text>')
-    s.append(f'<text x="62" y="35" font-family="{MONO}" font-size="15" font-weight="700" fill="{CYAN}">{x(r["name"])}</text>')
-    s.append(f'<text x="62" y="52" font-family="{MONO}" font-size="11" fill="{DIM}">actualizado {hace(r["pushed"])}</text>')
+    s.append(f'<text x="62" y="35" font-family="{MONO}" font-size="15" font-weight="700" fill="{CYAN}">{x(r.get("title") or r["name"])}</text>')
+    sub = "código privado · en desarrollo" if r.get("private") else f"actualizado {hace(r['pushed'])}"
+    s.append(f'<text x="62" y="52" font-family="{MONO}" font-size="11" fill="{DIM}">{sub}</text>')
     for i, line in enumerate(wrap(desc, 52)):
         s.append(f'<text x="20" y="{78 + i*18}" font-family="{SANS}" font-size="13" fill="{MUTED}">{x(line)}</text>')
     y = 118
     if lang:
         s.append(f'<circle cx="25" cy="{y-4}" r="5" fill="{col}"/>')
         s.append(f'<text x="36" y="{y}" font-family="{MONO}" font-size="11.5" fill="{TEXT}">{x(lang)}</text>')
-    s.append(f'<text x="{W-20}" y="{y}" text-anchor="end" font-family="{MONO}" font-size="11.5" fill="{MUTED}">★ {r["stars"]}   ⑂ {r["forks"]}</text>')
+    if r.get("private"):
+        s.append(f'<rect x="{W-98}" y="{y-14}" width="78" height="20" rx="10" fill="{AMBER}" fill-opacity="0.12" stroke="{AMBER}" stroke-opacity="0.45"/>')
+        s.append(f'<text x="{W-59}" y="{y}" text-anchor="middle" font-family="{MONO}" font-size="11" fill="{AMBER}">PRIVADO</text>')
+    else:
+        s.append(f'<text x="{W-20}" y="{y}" text-anchor="end" font-family="{MONO}" font-size="11.5" fill="{MUTED}">★ {r["stars"]}   ⑂ {r["forks"]}</text>')
     s.append("</svg>")
     return "".join(s)
 
@@ -417,7 +422,8 @@ def update_readme(d, featured):
     text = readme.read_text(encoding="utf-8")
     cells = []
     for r in featured:
-        cells.append(f'<a href="{r["url"]}"><img src="assets/repos/{r["name"]}.svg" width="100%" alt="{x(r["name"])}"/></a>')
+        img = f'<img src="assets/repos/{r["name"]}.svg" width="100%" alt="{x(r.get("title") or r["name"])}"/>'
+        cells.append(img if r.get("private") else f'<a href="{r["url"]}">{img}</a>')
     rows = []
     for i in range(0, len(cells), 2):
         pair = cells[i:i+2]
@@ -437,8 +443,15 @@ def main():
         if not TOKEN:
             raise SystemExit("Falta GH_TOKEN")
         d = fetch()
-    hide = set(CFG.get("hide_repos", [])) | {d["login"]}
-    featured = [r for r in d["repos"] if not r["fork"] and r["name"] not in hide][: CFG.get("featured_count", 4)]
+    by_name = {r["name"]: r for r in d["repos"]}
+    featured = []
+    for f in CFG.get("featured", []):
+        if f.get("private"):
+            featured.append({"name": f["repo"], "title": f.get("title"), "override": f.get("description"),
+                             "description": None, "language": f.get("language"), "private": True,
+                             "stars": 0, "forks": 0, "url": None, "pushed": None})
+        elif f["repo"] in by_name:
+            featured.append(dict(by_name[f["repo"]], override=f.get("description"), title=f.get("title")))
     (ASSETS / "repos").mkdir(parents=True, exist_ok=True)
     for old in (ASSETS / "repos").glob("*.svg"):
         old.unlink()
