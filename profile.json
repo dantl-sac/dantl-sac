@@ -1,0 +1,17 @@
+{
+  "name": "Dante Torres",
+  "nickname": "Dan",
+  "role": "Software Developer · IA & IoT",
+  "location": "Cusco, Perú",
+  "education": "Ing. de Software con IA · SENATI",
+  "status": ["Building", "Learning", "Shipping"],
+  "stack": "Python · JavaScript · C++ · ESP32",
+  "tagline": "construyendo robots, juegos y apps con IA",
+  "featured_count": 4,
+  "hide_repos": ["avisossystem"],
+  "descriptions": {
+    "recolector": "Visión por computadora (YOLO) para un robot recolector de basura",
+    "sgrh-backend": "Backend en JavaScript del sistema SGRH",
+    "lista-tareas": "App de lista de tareas"
+  }
+}
