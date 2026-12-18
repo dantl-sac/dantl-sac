@@ -27,10 +27,7 @@ Soy **Dan**, estudiante de **Ingeniería de Software con IA** en SENATI, desde C
 ### `> featured_projects`
 
 <!-- PROJECTS:START -->
-<table>
-<tr><td width="50%"><a href="https://github.com/dantl-sac/ytauto"><img src="assets/repos/ytauto.svg" width="100%" alt="ytauto"/></a></td><td width="50%"><a href="https://github.com/dantl-sac/sgrh-backend"><img src="assets/repos/sgrh-backend.svg" width="100%" alt="sgrh-backend"/></a></td></tr>
-<tr><td width="50%"><a href="https://github.com/dantl-sac/lista-tareas"><img src="assets/repos/lista-tareas.svg" width="100%" alt="lista-tareas"/></a></td><td width="50%"><a href="https://github.com/dantl-sac/recolector"><img src="assets/repos/recolector.svg" width="100%" alt="recolector"/></a></td></tr>
-</table>
+_Pronto…_
 <!-- PROJECTS:END -->
 
 ### `> contribution.snake`
