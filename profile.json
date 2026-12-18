@@ -4,14 +4,37 @@
   "role": "Software Developer · IA & IoT",
   "location": "Cusco, Perú",
   "education": "Ing. de Software con IA · SENATI",
-  "status": ["Building", "Learning", "Shipping"],
-  "stack": "Python · JavaScript · C++ · ESP32",
+  "status": [
+    "Building",
+    "Learning",
+    "Shipping"
+  ],
+  "stack": "Python · JavaScript · C++ · Godot",
   "tagline": "construyendo robots, juegos y apps con IA",
-  "featured_count": 4,
-  "hide_repos": ["avisossystem"],
   "descriptions": {
-    "recolector": "Visión por computadora (YOLO) para un robot recolector de basura",
-    "sgrh-backend": "Backend en JavaScript del sistema SGRH",
-    "lista-tareas": "App de lista de tareas"
-  }
+    "recolector": "Visión por computadora con YOLO para un robot recolector de basura",
+    "sgrh-backend": "Backend en Node.js con base de datos para el sistema SGRH"
+  },
+  "featured": [
+    {
+      "repo": "ARVE-Project",
+      "private": true,
+      "title": "ARVE",
+      "language": "Python",
+      "description": "Asistente de IA tipo JARVIS: local, multimodelo, con holograma 3D, chat flotante y memoria"
+    },
+    {
+      "repo": "lexakamidan",
+      "private": true,
+      "title": "Lexakamidan",
+      "language": "GDScript",
+      "description": "Action RPG de caza de monstruos en Godot 4, con personajes 3D de estética pixel art"
+    },
+    {
+      "repo": "recolector"
+    },
+    {
+      "repo": "sgrh-backend"
+    }
+  ]
 }

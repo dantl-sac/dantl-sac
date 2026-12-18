@@ -17,7 +17,7 @@ Soy **Dan**, estudiante de **Ingeniería de Software con IA** en SENATI, desde C
 ### `> stack`
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=py,js,html,css,nodejs,cpp,arduino,tensorflow,androidstudio,kotlin,linux,git,github,vscode&perline=7&theme=dark" alt="Stack"/>
+  <img src="https://skillicons.dev/icons?i=py,js,html,css,nodejs,cpp,arduino,tensorflow,godot,androidstudio,kotlin,linux,git,github,vscode&perline=8&theme=dark" alt="Stack"/>
 </p>
 
 ### `> profile.signal`
@@ -27,7 +27,10 @@ Soy **Dan**, estudiante de **Ingeniería de Software con IA** en SENATI, desde C
 ### `> featured_projects`
 
 <!-- PROJECTS:START -->
-_Pronto…_
+<table>
+<tr><td width="50%"><img src="assets/repos/ARVE-Project.svg" width="100%" alt="ARVE"/></td><td width="50%"><img src="assets/repos/lexakamidan.svg" width="100%" alt="Lexakamidan"/></td></tr>
+<tr><td width="50%"><a href="https://github.com/dantl-sac/recolector"><img src="assets/repos/recolector.svg" width="100%" alt="recolector"/></a></td><td width="50%"><a href="https://github.com/dantl-sac/sgrh-backend"><img src="assets/repos/sgrh-backend.svg" width="100%" alt="sgrh-backend"/></a></td></tr>
+</table>
 <!-- PROJECTS:END -->
 
 ### `> contribution.snake`
